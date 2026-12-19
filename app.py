@@ -7,6 +7,7 @@ from threading import Lock, Thread
 import faiss
 import numpy as np
 import torch
+torch.set_num_threads(os.cpu_count() or 4)
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
@@ -16,7 +17,9 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, TextIteratorStream
 from ingest import DATA_DIR, EMBED_MODEL_NAME, INDEX_DIR, build_index
 
 RERANK_MODEL_NAME = "cross-encoder/ms-marco-MiniLM-L-6-v2"
-LLM_MODEL_NAME = "Qwen/Qwen2.5-1.5B-Instruct"
+#LLM_MODEL_NAME = "Qwen/Qwen2.5-1.5B-Instruct"
+LLM_MODEL_NAME = "Qwen/Qwen2.5-0.5B-Instruct"
+
 
 app = FastAPI(title="Streaming Local RAG API")
 index_lock = Lock()
@@ -176,12 +179,21 @@ def ask_rag_stream(payload: QueryRequest):
     streamer = TextIteratorStreamer(
         tokenizer, skip_prompt=True, skip_special_tokens=True
     )
+    # generation_kwargs = dict(
+    #     **model_inputs,
+    #     streamer=streamer,
+    #     # max_new_tokens=350,
+    #     max_new_tokens = 150,
+    #     # temperature=0.2,
+    #     #do_sample=True,
+    #     do_sample=False
+    # )
+    # Inside ask_rag_stream()
     generation_kwargs = dict(
         **model_inputs,
         streamer=streamer,
-        max_new_tokens=350,
-        temperature=0.2,
-        do_sample=True,
+        max_new_tokens=150,
+        do_sample=False,
     )
 
     def run_generation():
