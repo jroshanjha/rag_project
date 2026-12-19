@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+streamlit
+requests
+python-dotenv
+pypdf
+sentence-transformers
+faiss-cpu
+numpy
+openai
+streamlit_chat
+
+
+transformers
+torch
+

@@ -1,0 +1,9 @@
+rag_project/
+├── data/
+│   └── sample.pdf          # Place any PDF or .txt file here
+├── vectorstore/            # Auto-generated FAISS index & chunks
+├── ingest.py               # Document chunking & embedding script
+├── app.py                  # FastAPI backend API
+├── ui.py                   # Streamlit frontend interface
+├── requirements.txt
+└── .env
