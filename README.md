@@ -68,3 +68,29 @@ python ingest.py
 
 - • Model / weight size: ~80 MB on disk (22.7M parameters).
 - • VRAM footprint: ~0.15 GB at FP16
+
+1. Stronger LLM: Qwen/Qwen2.5-1.5B-Instruct via Hugging Face transformers for sharper reasoning and instruction-following.
+2. Two-Stage Retrieval + Re-Ranking: Fast FAISS vector search (top 15 candidates) followed by a Cross-Encoder (cross-encoder/ms-marco-MiniLM-L-6-v2) to score and select the true top-k chunks.
+
+3. Full Dockerization: Separate Dockerfile configs and a docker-compose.yml with shared persistent volumes so the FAISS index and downloaded Hugging Face models don't re-download on restart.
+
+
+# uild & Launch with Docker
+
+1. Place your .pdf or .txt files inside data/.
+2. Build the vector index once (either locally or via Docker)
+- docker compose run --rm backend python ingest.py
+- docker compose up --build -d
+
+
+1. Live Document Upload & Hot-Reload (/upload endpoint): Upload .pdf or .txt files directly from the Streamlit sidebar to re-index and hot-swap the live FAISS index in memory without restarting containers.
+
+2. Real-Time Token Streaming (/ask/stream endpoint): Uses Hugging Face TextIteratorStreamer + FastAPI StreamingResponse so Qwen2.5-1.5B-Instruct types out answers word-by-word in Streamlit via st.write_stream, sending the re-ranked source metadata right after.
+
+3. NVIDIA GPU Passthrough (docker-compose.yml): Configured with deploy.resources.reservations.devices to automatically leverage an NVIDIA GPU when available (and cleanly fall back to CPU if not).
+
+- docker compose up --build -d
+
+1. Terminal 1 (Backend): uvicorn app:app
+2. Terminal 2 (Frontend): streamlit run ui.py
+3. Upload a .pdf or .txt file in the Streamlit sidebar, click Upload & Re-Index, and ask your question.
