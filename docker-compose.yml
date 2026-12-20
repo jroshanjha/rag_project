@@ -1,4 +1,11 @@
 # services:
+#   redis:
+#     image: redis:7-alpine
+#     container_name: rag-redis
+#     ports:
+#       - "6379:6379"
+#     restart: unless-stopped
+
 #   backend:
 #     build:
 #       context: .
@@ -6,10 +13,21 @@
 #     container_name: rag-backend
 #     ports:
 #       - "8000:8000"
+#     environment:
+#       - REDIS_URL=redis://redis:6379/0
 #     volumes:
 #       - ./data:/app/data
 #       - ./vectorstore:/app/vectorstore
 #       - hf_cache:/root/.cache/huggingface
+#     depends_on:
+#       - redis
+#     deploy:
+#       resources:
+#         reservations:
+#           devices:
+#             - driver: nvidia
+#               count: all
+#               capabilities: [gpu]
 #     restart: unless-stopped
 
 #   frontend:
@@ -20,15 +38,50 @@
 #     ports:
 #       - "8501:8501"
 #     environment:
-#       - API_URL=http://backend:8000/ask
+#       - BACKEND_URL=http://backend:8000
 #     depends_on:
 #       - backend
 #     restart: unless-stopped
 
+#   prometheus:
+#     image: prom/prometheus:latest
+#     container_name: rag-prometheus
+#     ports:
+#       - "9090:9090"
+#     volumes:
+#       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+#     depends_on:
+#       - backend
+#     restart: unless-stopped
+
+#   grafana:
+#     image: grafana/grafana:latest
+#     container_name: rag-grafana
+#     ports:
+#       - "3000:3000"
+#     environment:
+#       - GF_SECURITY_ADMIN_USER=admin
+#       - GF_SECURITY_ADMIN_PASSWORD=admin
+#     volumes:
+#       - grafana_data:/var/lib/grafana
+#     depends_on:
+#       - prometheus
+#     restart: unless-stopped
+
 # volumes:
 #   hf_cache:
+#   grafana_data:
+
+
 
 services:
+  redis:
+    image: redis:7-alpine
+    container_name: rag-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
   backend:
     build:
       context: .
@@ -36,17 +89,14 @@ services:
     container_name: rag-backend
     ports:
       - "8000:8000"
+    environment:
+      - REDIS_URL=redis://redis:6379/0
     volumes:
       - ./data:/app/data
       - ./vectorstore:/app/vectorstore
       - hf_cache:/root/.cache/huggingface
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
+    depends_on:
+      - redis
     restart: unless-stopped
 
   frontend:
@@ -62,6 +112,32 @@ services:
       - backend
     restart: unless-stopped
 
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: rag-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: rag-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
 volumes:
   hf_cache:
-
+  grafana_data:

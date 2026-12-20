@@ -33,3 +33,98 @@ rag_project/
 ├── Dockerfile.frontend
 └── docker-compose.yml
 
+AWSTemplateFormatVersion: "2010-09-09"rag_project/
+├── data/                     # Uploaded & local .pdf / .txt files
+├── vectorstore/              # Persisted FAISS index & chunks.pkl
+├── ingest.py                 # Ingestion, chunking, & index builder
+├── app.py                    # FastAPI backend (streaming, chat, file CRUD)
+├── ui.py                     # Conversational Streamlit UI + file manager
+├── evaluate.py               # Recall@K & NDCG@K benchmarking script
+├── requirements.txt
+├── Dockerfile.backend
+├── Dockerfile.frontend
+└── docker-compose.yml
+
+AWSTemplateFormatVersion: "2010-09-09"rag_project/
+├── data/                     # Uploaded & local .pdf / .txt files
+├── vectorstore/              # Persisted FAISS index & chunks.pkl
+├── prometheus/
+│   └── prometheus.yml        # Prometheus scrape config
+├── ingest.py                 # Ingestion, chunking, & index builder
+├── app.py                    # FastAPI + Redis Cache + Prometheus + Qwen2.5
+├── ui.py                     # Conversational Streamlit UI + cache badge
+├── evaluate.py               # Recall@K & NDCG@K benchmarking script
+├── requirements.txt
+├── Dockerfile.backend
+├── Dockerfile.frontend
+├── docker-compose.yml
+└── README.md
+
+rag_project/
+├── .github/
+│   └── workflows/
+│       └── ci.yml                       # GitHub Actions CI pipeline
+├── grafana/
+│   └── provisioning/
+│       ├── datasources/
+│       │   └── datasource.yml           # Auto-wires Prometheus
+│       └── dashboards/
+│           ├── dashboard.yml            # Dashboard provider config
+│           └── rag_dashboard.json       # Pre-built RAG metrics dashboard
+├── prometheus/
+│   └── prometheus.yml
+├── tests/
+│   └── test_retrieval.py                # Unit tests for chunking & RRF fusion
+├── data/
+├── vectorstore/
+├── ingest.py
+├── app.py                               # Updated with Hybrid BM25 + FAISS + RRF
+├── ui.py
+├── evaluate.py
+├── requirements.txt
+├── Dockerfile.backend
+├── Dockerfile.frontend
+├── docker-compose.yml                   # Mounts Grafana provisioning
+└── README.md
+
+// grafana/provisioning/dashboards/rag_dashboard.json
+
+/*
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [],
+  "schemaVersion": 36,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "RAG Dashboard",
+  "uid": null,
+  "version": 0
+}
+  "AWSTemplateFormatVersion": "2010-09-09"
+*/

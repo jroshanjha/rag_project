@@ -1,0 +1,13 @@
+# grafana/provisioning/dashboards/dashboard.yml
+
+apiVersion: 1
+
+providers:
+  - name: "RAG Observability"
+    orgId: 1
+    folder: ""
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 15
+    options:
+      path: /etc/grafana/provisioning/dashboards

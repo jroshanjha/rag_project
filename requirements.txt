@@ -1,5 +1,6 @@
 fastapi
-uvicorn
+# uvicorn
+uvicorn[standard]
 streamlit
 requests
 python-dotenv
@@ -9,13 +10,9 @@ faiss-cpu
 numpy
 openai
 streamlit_chat
-
-
 transformers
 torch
-
 accelerate
-
 python-multipart
 pydantic
 
@@ -23,6 +20,11 @@ pydantic
 # llama-cpp-python 
 # huggingface_hub
 
-
-
-
+# pip install pymupdf
+pymupdf
+rapidocr-onnxruntime
+redis
+prometheus-client
+rank-bm25
+pytest
+ruff
