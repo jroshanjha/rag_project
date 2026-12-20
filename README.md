@@ -19,11 +19,12 @@ rag_project/
 # Create System Environment 
 - python -m venv venv
 - source venv/bin/activate
+- venv/Scripts/activate.bat
 
 # Dependencies & Environment
-- requirements.txt:
+- requirements.txt:-
 
-# Install everything:
+# Install everything:-
 - pip install -r requirements.txt
 - python -m venv R:\rag_project\venv
 
@@ -94,3 +95,16 @@ python ingest.py
 1. Terminal 1 (Backend): uvicorn app:app
 2. Terminal 2 (Frontend): streamlit run ui.py
 3. Upload a .pdf or .txt file in the Streamlit sidebar, click Upload & Re-Index, and ask your question.
+
+
+If you want 10x faster CPU speeds (under 2–3 seconds per response), let me know if you'd like to switch the LLM backend to Ollama or llama.cpp (GGUF), or share whether you have an NVIDIA/AMD GPU installed.
+
+
+- Multi-turn chat memory (st.chat_message + conversation history rewriting) so users can ask follow-up questions
+
+- Document deletion & management in the sidebar to inspect or remove individual indexed files
+
+
+- Automated RAG evaluation (Recall@K and NDCG@K) to benchmark your Cross-Encoder re-ranking gains
+
+

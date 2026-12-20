@@ -20,7 +20,6 @@ RERANK_MODEL_NAME = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 #LLM_MODEL_NAME = "Qwen/Qwen2.5-1.5B-Instruct"
 LLM_MODEL_NAME = "Qwen/Qwen2.5-0.5B-Instruct"
 
-
 app = FastAPI(title="Streaming Local RAG API")
 index_lock = Lock()
 gen_lock = Lock()
@@ -51,12 +50,10 @@ llm_model = AutoModelForCausalLM.from_pretrained(
 ).to(device)
 llm_model.eval()
 
-
 class QueryRequest(BaseModel):
     question: str
     top_k: int = 3
     fetch_k: int = 15
-
 
 def retrieve_and_rerank(query: str, fetch_k: int, top_k: int) -> list[dict]:
     with index_lock:
@@ -95,7 +92,6 @@ def retrieve_and_rerank(query: str, fetch_k: int, top_k: int) -> list[dict]:
         for (record, f_score), r_score in ranked
     ]
 
-
 @app.get("/")
 def health_check():
     return {
@@ -103,7 +99,6 @@ def health_check():
         "device": device,
         "indexed_chunks": len(chunk_records) if chunk_records else 0,
     }
-
 
 @app.post("/upload")
 async def upload_documents(files: list[UploadFile] = File(...)):
@@ -131,7 +126,6 @@ async def upload_documents(files: list[UploadFile] = File(...)):
         "uploaded": saved_files,
         "total_chunks": len(chunk_records),
     }
-
 
 @app.post("/ask/stream")
 def ask_rag_stream(payload: QueryRequest):

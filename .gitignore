@@ -2,6 +2,7 @@
 
 
 /venv
+/.venv
 /.env
 /.env.local
 /.env.development.local
@@ -38,6 +39,5 @@ MANIFEST
 
 # PyInstaller
 
-# data/sample.pdf          
-
-#vectorstore/
+/data    
+/vectorstore

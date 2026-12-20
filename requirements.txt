@@ -14,12 +14,14 @@ streamlit_chat
 transformers
 torch
 
-
 accelerate
 
-
 python-multipart
+pydantic
 
+# pip install llama-cpp-python huggingface_hub
+# llama-cpp-python 
+# huggingface_hub
 
 
 

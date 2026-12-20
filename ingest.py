@@ -79,8 +79,13 @@ import numpy as np
 from pypdf import PdfReader
 from sentence_transformers import SentenceTransformer
 
+# Create Folder 
 DATA_DIR = "data"
+os.makedirs(DATA_DIR, exist_ok=True)
+
 INDEX_DIR = "vectorstore"
+os.makedirs(INDEX_DIR, exist_ok=True)
+
 EMBED_MODEL_NAME = "all-MiniLM-L6-v2"
 
 
